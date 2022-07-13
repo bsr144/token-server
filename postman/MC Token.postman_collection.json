@@ -1,0 +1,120 @@
+{
+	"info": {
+		"_postman_id": "b7e96270-af2a-4c8c-8e65-696c1bf528b3",
+		"name": "MC Token",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "unseal-token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"unseal_key\": \"New Password 11122\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:1323/unseal",
+					"host": [
+						"localhost"
+					],
+					"port": "1323",
+					"path": [
+						"unseal"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "set vault token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"user_token\": \"s.nwZl6GArg2XV4YdGzz2kYbCN\",\r\n    \"admin_token\": \"s.TXG4iI6MRpGkpMxfZaetGhdS\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:1323/unseal",
+					"host": [
+						"localhost"
+					],
+					"port": "1323",
+					"path": [
+						"unseal"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"party_code\": \"jdid\",\r\n    \"context_code\": \"default\",\r\n    \"card_uri\": \"pan=1234567890123456;cvc=010;expr=102022\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:1323/token",
+					"host": [
+						"localhost"
+					],
+					"port": "1323",
+					"path": [
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get token",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"party_code\": \"jdid\",\r\n    \"context_code\": \"\",\r\n    \"card_token\": \"2204-0408-2554-Vc4v\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:1323/token",
+					"host": [
+						"localhost"
+					],
+					"port": "1323",
+					"path": [
+						"token"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

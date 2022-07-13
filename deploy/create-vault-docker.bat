@@ -1,0 +1,1 @@
+docker run -d --name=vault --restart always --cap-add=IPC_LOCK -v E:\token\vault\data:/vault/data -v E:\token\vault\config:/vault/config -v E:\token\vault\cert:/vault/cert  -p 8200:8200 -p 8210:8210 -p 8201:8201 vault server

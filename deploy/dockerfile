@@ -1,0 +1,14 @@
+FROM golang:latest
+
+RUN mkdir /token
+
+WORKDIR /go/src/app
+COPY ./bin /token
+COPY ./sleep.sh /token
+ENV PATH=/token:$PATH
+VOLUME ["/token/data"]
+VOLUME ["/token/config"]
+VOLUME ["/token/logs"]
+WORKDIR /token
+RUN chmod u+x token
+CMD ["./token", "server"]

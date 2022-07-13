@@ -1,0 +1,7 @@
+mctokendb-timezone = "Asia/Jakarta"
+token-db-name      = "mctokendb"
+mctokendb-host     = "172.16.15.18"
+mctokendb-port     = "5432"
+mctokendb-user     = "mctoken"
+mctokendb-password = "vault:v1:qj/JOBM9GOHPDDoioGfBctaRDYw6stqfTidhlQ6LyUDijiAJg+DgryL1"
+mctokendb-sslmode  = "disable"

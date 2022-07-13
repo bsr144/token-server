@@ -1,0 +1,6 @@
+{
+    "party_code": "jdid",
+    "context_code": "default",
+    "card_uri": "pan=1234567890123456;cvc=010;expr=102022",
+    "user_id": "system"
+}
