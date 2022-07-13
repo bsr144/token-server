@@ -1,0 +1,6 @@
+logs/token-server.log
+logs
+./*.exe
+vendor
+/token.exe
+
