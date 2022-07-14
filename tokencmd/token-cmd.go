@@ -3,11 +3,11 @@ package tokencmd
 import (
 	"os"
 
-	"codes.asaba.co.id/finpoint/lib/args"
-	. "codes.asaba.co.id/finpoint/lib/builtin"
-	"codes.asaba.co.id/finpoint/lib/cache"
-	"codes.asaba.co.id/finpoint/lib/config"
-	"codes.asaba.co.id/mc/token/tokenconfig"
+	"code.asaba.co.id/finpoint/lib/args"
+	. "code.asaba.co.id/finpoint/lib/builtin"
+	"code.asaba.co.id/finpoint/lib/cache"
+	"code.asaba.co.id/finpoint/lib/config"
+	"code.asaba.co.id/mc/token/tokenconfig"
 )
 
 func Run() {

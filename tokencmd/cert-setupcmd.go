@@ -8,12 +8,12 @@ import (
 	"path"
 	"strings"
 
-	"codes.asaba.co.id/finpoint/lib/args"
-	. "codes.asaba.co.id/finpoint/lib/builtin"
-	configmanager "codes.asaba.co.id/finpoint/lib/config/manager"
-	"codes.asaba.co.id/finpoint/lib/crypto"
-	"codes.asaba.co.id/finpoint/lib/model"
-	"codes.asaba.co.id/mc/token/tokenconfig"
+	"code.asaba.co.id/finpoint/lib/args"
+	. "code.asaba.co.id/finpoint/lib/builtin"
+	configmanager "code.asaba.co.id/finpoint/lib/config/manager"
+	"code.asaba.co.id/finpoint/lib/crypto"
+	"code.asaba.co.id/finpoint/lib/model"
+	"code.asaba.co.id/mc/token/tokenconfig"
 )
 
 const (

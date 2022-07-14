@@ -1,7 +1,7 @@
 package webutil
 
 import (
-	webmodel "codes.asaba.co.id/mc/token/model/web"
+	webmodel "code.asaba.co.id/mc/token/model/web"
 )
 
 type WebStatusErrorCode string

@@ -1,13 +1,13 @@
 package tokencmd
 
 import (
-	. "codes.asaba.co.id/finpoint/lib/builtin"
+	. "code.asaba.co.id/finpoint/lib/builtin"
 
-	"codes.asaba.co.id/finpoint/lib/args"
-	"codes.asaba.co.id/finpoint/lib/config"
-	"codes.asaba.co.id/mc/token/constant"
-	"codes.asaba.co.id/mc/token/controller"
-	"codes.asaba.co.id/mc/token/tokenconfig"
+	"code.asaba.co.id/finpoint/lib/args"
+	"code.asaba.co.id/finpoint/lib/config"
+	"code.asaba.co.id/mc/token/constant"
+	"code.asaba.co.id/mc/token/controller"
+	"code.asaba.co.id/mc/token/tokenconfig"
 )
 
 var (

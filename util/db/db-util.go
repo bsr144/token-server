@@ -3,10 +3,10 @@ package dbutil
 import (
 	"log"
 
-	. "codes.asaba.co.id/finpoint/lib/builtin"
-	"codes.asaba.co.id/finpoint/lib/config"
-	"codes.asaba.co.id/finpoint/lib/db"
-	"codes.asaba.co.id/mc/token/model"
+	. "code.asaba.co.id/finpoint/lib/builtin"
+	"code.asaba.co.id/finpoint/lib/config"
+	"code.asaba.co.id/finpoint/lib/db"
+	"code.asaba.co.id/mc/token/model"
 	"gorm.io/gorm"
 )
 

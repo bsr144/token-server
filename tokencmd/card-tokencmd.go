@@ -1,11 +1,11 @@
 package tokencmd
 
 import (
-	. "codes.asaba.co.id/finpoint/lib/builtin"
+	. "code.asaba.co.id/finpoint/lib/builtin"
 
-	"codes.asaba.co.id/finpoint/lib/args"
-	webmodel "codes.asaba.co.id/mc/token/model/web"
-	"codes.asaba.co.id/mc/token/tokencl"
+	"code.asaba.co.id/finpoint/lib/args"
+	webmodel "code.asaba.co.id/mc/token/model/web"
+	"code.asaba.co.id/mc/token/tokencl"
 )
 
 var (

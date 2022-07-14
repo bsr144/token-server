@@ -4,12 +4,12 @@ import (
 	"os"
 	"path"
 
-	. "codes.asaba.co.id/finpoint/lib/builtin"
-	"codes.asaba.co.id/finpoint/lib/config"
-	"codes.asaba.co.id/finpoint/lib/db"
-	"codes.asaba.co.id/finpoint/lib/vault"
+	. "code.asaba.co.id/finpoint/lib/builtin"
+	"code.asaba.co.id/finpoint/lib/config"
+	"code.asaba.co.id/finpoint/lib/db"
+	"code.asaba.co.id/finpoint/lib/vault"
 
-	"codes.asaba.co.id/finpoint/lib/args"
+	"code.asaba.co.id/finpoint/lib/args"
 )
 
 var (

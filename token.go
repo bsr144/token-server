@@ -1,7 +1,7 @@
 package main
 
 import (
-	"codes.asaba.co.id/mc/token/tokencmd"
+	"code.asaba.co.id/mc/token/tokencmd"
 )
 
 func main() {

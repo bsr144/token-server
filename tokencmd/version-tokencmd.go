@@ -1,9 +1,9 @@
 package tokencmd
 
 import (
-	"codes.asaba.co.id/finpoint/lib/args"
-	. "codes.asaba.co.id/finpoint/lib/builtin"
-	"codes.asaba.co.id/mc/token/constant"
+	"code.asaba.co.id/finpoint/lib/args"
+	. "code.asaba.co.id/finpoint/lib/builtin"
+	"code.asaba.co.id/mc/token/constant"
 )
 
 var (

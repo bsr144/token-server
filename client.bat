@@ -1,3 +1,3 @@
 @echo off
-set GOPRIVATE=codes.asaba.co.id/finpoint/lib
+set GOPRIVATE=code.asaba.co.id/finpoint/lib
 go run token.go set-config

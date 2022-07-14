@@ -1,8 +1,8 @@
 package tokenconfig
 
 import (
-	"codes.asaba.co.id/finpoint/lib/config"
-	configmanager "codes.asaba.co.id/finpoint/lib/config/manager"
+	"code.asaba.co.id/finpoint/lib/config"
+	configmanager "code.asaba.co.id/finpoint/lib/config/manager"
 )
 
 type ConfigItemMap map[string]config.ConfigItem

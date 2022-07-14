@@ -3,14 +3,14 @@ package tokencl
 import (
 	"os"
 
-	. "codes.asaba.co.id/finpoint/lib/builtin"
+	. "code.asaba.co.id/finpoint/lib/builtin"
 
-	"codes.asaba.co.id/finpoint/lib/args"
-	"codes.asaba.co.id/finpoint/lib/rest"
-	"codes.asaba.co.id/mc/token/constant"
-	"codes.asaba.co.id/mc/token/model"
-	webmodel "codes.asaba.co.id/mc/token/model/web"
-	"codes.asaba.co.id/mc/token/tokenconfig"
+	"code.asaba.co.id/finpoint/lib/args"
+	"code.asaba.co.id/finpoint/lib/rest"
+	"code.asaba.co.id/mc/token/constant"
+	"code.asaba.co.id/mc/token/model"
+	webmodel "code.asaba.co.id/mc/token/model/web"
+	"code.asaba.co.id/mc/token/tokenconfig"
 )
 
 type TokenClient struct {

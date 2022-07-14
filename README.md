@@ -1,6 +1,6 @@
 # token
 
-set GOPRIVATE=codes.asaba.co.id/finpoint/lib
+set GOPRIVATE=code.asaba.co.id/finpoint/lib
 
 ## Getting started
 
