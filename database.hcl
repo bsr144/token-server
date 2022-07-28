@@ -1,5 +1,6 @@
 token-db-name      = "mctokendb"
 mctokendb-host     = "localhost"
+mctokendb-dbname   = "mctokendb"
 mctokendb-port     = "5432"
 mctokendb-user     = "mctoken"
 mctokendb-password = "vault:v1:lLhw6ErkwQwVCdSCP9K0mD/Q4361NdYk7grZP9L0NuZgO/2v987Z2ZlH"

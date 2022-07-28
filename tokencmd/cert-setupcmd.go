@@ -29,6 +29,7 @@ const (
 	CERT_CA_POSTAL_CODE_CKEY  string = "cert-ca-postal-code"
 	CERT_CA_FILENAME_CKEY     string = "cert-ca-cert-filename"
 	CERT_CA_KEY_FILENAME_CKEY string = "cert-ca-key-filename"
+	CERT_CA_DOMAIN_CKYE       string = "cert-ca-domain"
 
 	CERT_SERVER_ORG_NAME_CKEY     string = "cert-server-org-name"
 	CERT_SERVER_ORG_UNIT_CKEY     string = "cert-server-org-unit"
@@ -36,6 +37,7 @@ const (
 	CERT_SERVER_POSTAL_CODE_CKEY  string = "cert-server-postal-code"
 	CERT_SERVER_FILENAME_CKEY     string = "cert-server-cert-filename"
 	CERT_SERVER_KEY_FILENAME_CKEY string = "cert-server-key-filename"
+	CERT_SERVER_DOMAIN_CKEY       string = "cert-server-domain"
 
 	CERT_VAULT_ORG_NAME_CKEY     string = "cert-vault-org-name"
 	CERT_VAULT_ORG_UNIT_CKEY     string = "cert-vault-org-unit"
@@ -43,6 +45,7 @@ const (
 	CERT_VAULT_POSTAL_CODE_CKEY  string = "cert-vault-postal-code"
 	CERT_VAULT_FILENAME_CKEY     string = "cert-vault-cert-filename"
 	CERT_VAULT_KEY_FILENAME_CKEY string = "cert-vault-key-filename"
+	CERT_VAULT_DOMAIN_CKEY       string = "cert-vault-domain"
 
 	CERT_CLIENT_ORG_NAME_CKEY     string = "cert-client-org-name"
 	CERT_CLIENT_ORG_UNIT_CKEY     string = "cert-client-org-unit"
@@ -50,6 +53,7 @@ const (
 	CERT_CLIENT_POSTAL_CODE_CKEY  string = "cert-client-postal-code"
 	CERT_CLIENT_FILENAME_CKEY     string = "cert-client-cert-filename"
 	CERT_CLIENT_KEY_FILENAME_CKEY string = "cert-client-key-filename"
+	CERT_CLIENT_DOMAIN_CKEY       string = "cert-client-domain"
 )
 
 var (
@@ -86,6 +90,10 @@ func RunSetupCertCommand() error {
 	caAddress := configmanager.GetConfigValue(CERT_CA_STREET_ADDR_CKEY).(string)
 	caPostal := configmanager.GetConfigValue(CERT_CA_POSTAL_CODE_CKEY).(string)
 
+	caDomain := configmanager.GetConfigValue(CERT_CA_DOMAIN_CKYE).(string)
+
+	dnsNames := []string{"*"}
+
 	ca := model.CertIdentity{
 		Country:            country,
 		Organization:       caOrgName,
@@ -93,7 +101,7 @@ func RunSetupCertCommand() error {
 		StreetAddress:      caAddress,
 		CommonName:         "*",
 		PostalCode:         caPostal,
-		DNSNames:           []string{"*"},
+		DNSNames:           append(dnsNames, caDomain),
 		IPAddresses:        IPAddresses,
 		EmailAddresses:     []string{},
 		URIs:               []*url.URL{},
@@ -126,6 +134,7 @@ func RunSetupCertCommand() error {
 	serverOrgUnit := configmanager.GetConfigValue(CERT_SERVER_ORG_UNIT_CKEY).(string)
 	serverAddress := configmanager.GetConfigValue(CERT_SERVER_STREET_ADDR_CKEY).(string)
 	serverPostal := configmanager.GetConfigValue(CERT_SERVER_POSTAL_CODE_CKEY).(string)
+	serverDomain := configmanager.GetConfigValue(CERT_SERVER_DOMAIN_CKEY).(string)
 
 	server := model.CertIdentity{
 		Country:            country,
@@ -134,7 +143,7 @@ func RunSetupCertCommand() error {
 		StreetAddress:      serverAddress,
 		CommonName:         "*",
 		PostalCode:         serverPostal,
-		DNSNames:           []string{"*"},
+		DNSNames:           append(dnsNames, serverDomain),
 		IPAddresses:        IPAddresses,
 		EmailAddresses:     []string{},
 		URIs:               []*url.URL{},
@@ -164,6 +173,7 @@ func RunSetupCertCommand() error {
 	vaultOrgUnit := configmanager.GetConfigValue(CERT_VAULT_ORG_UNIT_CKEY).(string)
 	vaultAddress := configmanager.GetConfigValue(CERT_VAULT_STREET_ADDR_CKEY).(string)
 	vaultPostal := configmanager.GetConfigValue(CERT_VAULT_POSTAL_CODE_CKEY).(string)
+	vaultDomain := configmanager.GetConfigValue(CERT_VAULT_DOMAIN_CKEY).(string)
 
 	vault := model.CertIdentity{
 		Country:            country,
@@ -172,7 +182,7 @@ func RunSetupCertCommand() error {
 		StreetAddress:      vaultAddress,
 		CommonName:         "*",
 		PostalCode:         vaultPostal,
-		DNSNames:           []string{"*"},
+		DNSNames:           append(dnsNames, vaultDomain),
 		IPAddresses:        IPAddresses,
 		EmailAddresses:     []string{},
 		URIs:               []*url.URL{},
@@ -199,6 +209,7 @@ func RunSetupCertCommand() error {
 	clientOrgUnit := configmanager.GetConfigValue(CERT_CLIENT_ORG_UNIT_CKEY).(string)
 	clientAddress := configmanager.GetConfigValue(CERT_CLIENT_STREET_ADDR_CKEY).(string)
 	clientPostal := configmanager.GetConfigValue(CERT_CLIENT_POSTAL_CODE_CKEY).(string)
+	clientDomain := configmanager.GetConfigValue(CERT_CLIENT_DOMAIN_CKEY).(string)
 
 	client := model.CertIdentity{
 		Country:            country,
@@ -207,7 +218,7 @@ func RunSetupCertCommand() error {
 		StreetAddress:      clientAddress,
 		CommonName:         "*",
 		PostalCode:         clientPostal,
-		DNSNames:           []string{"*"},
+		DNSNames:           append(dnsNames, clientDomain),
 		IPAddresses:        IPAddresses,
 		EmailAddresses:     []string{},
 		URIs:               []*url.URL{},
