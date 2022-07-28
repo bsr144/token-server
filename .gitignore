@@ -4,3 +4,4 @@ logs
 vendor
 /token.exe
 
+deploy/token.exe
