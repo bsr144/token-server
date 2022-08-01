@@ -255,7 +255,7 @@ func (m *MainContoller) CreateCardToken(c echo.Context) error {
 		CardTokenValidationCode: ctvc,
 	}
 
-	result := m.db.Where(&ct).First(&ct)
+	result := m.db.Select("card_token_code").Take(&ct)
 	if result.RowsAffected > 0 {
 		status = webutil.GetWebResponse(webutil.DUPLICATE_CARD_INFO)
 	} else {
@@ -281,7 +281,7 @@ func (m *MainContoller) CreateCardToken(c echo.Context) error {
 		status.Data = resp
 	}
 
-	m.InsertActivitylog("create token", ctr.UserID, ct.CardTokenCode, status)
+	go m.InsertActivitylog("create token", ctr.UserID, ct.CardTokenCode, status)
 
 	return c.JSON(http.StatusOK, status)
 
@@ -320,7 +320,7 @@ func (m *MainContoller) QueryCardToken(c echo.Context) error {
 		CardTokenCode: ctr.CardToken,
 	}
 
-	result := m.db.Where(&ct).First(&ct)
+	result := m.db.Take(&ct)
 
 	if result.RowsAffected > 0 {
 		cr := tokenModel.CardTokenRequest{
@@ -335,7 +335,7 @@ func (m *MainContoller) QueryCardToken(c echo.Context) error {
 		status = webutil.GetWebResponse(webutil.TOKEN_NOT_FOUND_ERROR)
 	}
 
-	m.InsertActivitylog("query token", ctr.UserID, ctr.CardToken, status)
+	go m.InsertActivitylog("query token", ctr.UserID, ctr.CardToken, status)
 	return c.JSON(http.StatusOK, status)
 
 }
