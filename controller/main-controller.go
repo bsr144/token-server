@@ -307,6 +307,7 @@ func (m *MainContoller) QueryCardToken(c echo.Context) error {
 
 	ctr := tokenModel.CardTokenResponse{}
 	c.Bind(&ctr)
+	Debug("Getting input for query: %v", ctr)
 
 	oriContextCode := ctr.ContextCode
 	if ctr.ContextCode == "" {
@@ -320,7 +321,8 @@ func (m *MainContoller) QueryCardToken(c echo.Context) error {
 		CardTokenCode: ctr.CardToken,
 	}
 
-	result := m.db.Take(&ct)
+	result := m.db.Select("party_code", "context_code", "card_token_value").
+		Where("\"card_token\".\"card_token_code\" = ?", ctr.CardToken).Find(&ct)
 
 	if result.RowsAffected > 0 {
 		cr := tokenModel.CardTokenRequest{
@@ -358,7 +360,7 @@ func (m *MainContoller) DeleteCardToken(c echo.Context) error {
 		CardTokenCode: ctr.CardToken,
 	}
 
-	result := m.db.Take(&ct)
+	result := m.db.Where("\"card_token\".\"card_token_code\" = ?", ctr.CardToken).Find(&ct)
 
 	if result.RowsAffected > 0 {
 		hist := tokenModel.CardTokenHist{}
