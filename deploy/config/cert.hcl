@@ -20,7 +20,6 @@ cert-server-cert-filename = "server.crt"
 cert-server-key-filename = "server-key.pem" 
 cert-server-domain = "*.finpoint.id" 
 
-
 cert-vault-org-name = "PT. Finpoint Solusi Indonesia"
 cert-vault-org-unit = "Vault Server"
 cert-vault-street-address = "Jl. Setiabudi Selatan No. 1"

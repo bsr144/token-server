@@ -358,7 +358,7 @@ func (m *MainContoller) DeleteCardToken(c echo.Context) error {
 		CardTokenCode: ctr.CardToken,
 	}
 
-	result := m.db.Where(&ct).First(&ct)
+	result := m.db.Take(&ct)
 
 	if result.RowsAffected > 0 {
 		hist := tokenModel.CardTokenHist{}
@@ -382,7 +382,7 @@ func (m *MainContoller) DeleteCardToken(c echo.Context) error {
 	} else {
 		status = webutil.GetWebResponse(webutil.TOKEN_NOT_FOUND_ERROR)
 	}
-	m.InsertActivitylog("delete token", ctr.UserID, ctr.CardToken, status)
+	go m.InsertActivitylog("delete token", ctr.UserID, ctr.CardToken, status)
 
 	return c.JSON(http.StatusOK, status)
 

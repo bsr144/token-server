@@ -2,7 +2,6 @@ package tokenconfig
 
 import (
 	"code.asaba.co.id/finpoint/lib/config"
-	configmanager "code.asaba.co.id/finpoint/lib/config/manager"
 )
 
 type ConfigItemMap map[string]config.ConfigItem
@@ -127,17 +126,17 @@ var (
 )
 
 func init() {
-	configmanager.RegisterConfigItem(TOKEN_CONFIG_DIR_CI)
-	configmanager.RegisterConfigItem(TOKEN_SERVER_ADDRESS_CI)
-	configmanager.RegisterConfigItem(TOKEN_CERT_CONFIG_FILENAME_CI)
+	// configmanager.RegisterConfigItem(TOKEN_CONFIG_DIR_CI)
+	// configmanager.RegisterConfigItem(TOKEN_SERVER_ADDRESS_CI)
+	// configmanager.RegisterConfigItem(TOKEN_CERT_CONFIG_FILENAME_CI)
 
 	// will be set in token-cmd.go, depend on the mode, client or server
 	// configmanager.RegisterConfigItem(TOKEN_SERVER_LOG_FILE_CI)
 
-	configmanager.RegisterConfigItem(TOKEN_SECURE_CI)
-	configmanager.RegisterConfigItem(CA_CERT_FILE_CI)
-	configmanager.RegisterConfigItem(SERVER_CERT_FILE_CI)
-	configmanager.RegisterConfigItem(SERVER_KEY_FILE_CI)
-	configmanager.RegisterConfigItem(CLIENT_CERT_FILE_CI)
-	configmanager.RegisterConfigItem(CLIENT_KEY_FILE_CI)
+	// configmanager.RegisterConfigItem(TOKEN_SECURE_CI)
+	// configmanager.RegisterConfigItem(CA_CERT_FILE_CI)
+	// configmanager.RegisterConfigItem(SERVER_CERT_FILE_CI)
+	// configmanager.RegisterConfigItem(SERVER_KEY_FILE_CI)
+	// configmanager.RegisterConfigItem(CLIENT_CERT_FILE_CI)
+	// configmanager.RegisterConfigItem(CLIENT_KEY_FILE_CI)
 }

@@ -1,5 +1,5 @@
-code.asaba.co.id/finpoint/lib v0.0.0-20220801122951-80fb4b9c185d h1:z5/pcXPIqJw9wuJ/YjE2QZRzUvt6cFdutk7igqTv5Ls=
-code.asaba.co.id/finpoint/lib v0.0.0-20220801122951-80fb4b9c185d/go.mod h1:O8wFy8C94qUHftDkTPSJTMCV+TChJ4UDF2Bo+YPv4bo=
+code.asaba.co.id/finpoint/lib v0.0.0-20220802004859-061b76fe508a h1:XBjEvxGDhWYQ8BU+Zh0sEAsTYm5eOibCJcIYKvOX6kM=
+code.asaba.co.id/finpoint/lib v0.0.0-20220802004859-061b76fe508a/go.mod h1:unh9NXNXQbfyBH4k6JyGrRFoTB9u2p9QOpdOY5W/xMI=
 github.com/BurntSushi/toml v0.3.1 h1:WXkYYl6Yr3qBf1K79EBnL4mak0OimBfB0XUf9Vl28OQ=
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/Masterminds/semver/v3 v3.1.1 h1:hLg3sBzpNErnxhQtUy/mmLR2I9foDujNK030IGemrRc=
