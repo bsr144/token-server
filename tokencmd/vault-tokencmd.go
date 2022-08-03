@@ -28,7 +28,7 @@ func RunVaultUnsealCommand() error {
 	tokencl.Init()
 
 	sealPassword := ""
-	err = Input("vault seal password", &sealPassword, true, false)
+	err = Input("vault seal key", &sealPassword, true, false)
 	if !IsError(err) {
 		err = tokencl.UnsealVaultService(sealPassword)
 		IsError(err)
@@ -41,9 +41,9 @@ func RunVaultTokenCommand() error {
 	tokencl.Init()
 
 	userToken := ""
-	err = Input("vault user token password", &userToken, true, false)
+	err = Input("vault user token", &userToken, true, false)
 	adminToken := ""
-	err = Input("vault admin token password", &adminToken, true, false)
+	err = Input("vault admin token", &adminToken, true, false)
 	if !IsError(err) {
 		err = tokencl.SetVaultToken(userToken, adminToken)
 		IsError(err)
