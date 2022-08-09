@@ -4,6 +4,7 @@ import (
 	. "code.asaba.co.id/finpoint/lib/builtin"
 	"code.asaba.co.id/finpoint/lib/config"
 	"code.asaba.co.id/finpoint/lib/db"
+	"code.asaba.co.id/finpoint/lib/vault"
 
 	"code.asaba.co.id/finpoint/lib/args"
 )
@@ -28,8 +29,22 @@ func init() {
 
 func RunDBConfigCommand() error {
 	dbname := config.GetConfigValue(TOKEN_DB_NAME).(string)
+	var err error
+	sealPassword, userToken := "", ""
 
-	err := db.InitDB(dbname, db.FILE_DB_CONFIG_SOURCE)
+	err = Input("Seal password*", &sealPassword, true)
+	if !vault.IsSealPasswordValid(sealPassword) {
+		Error("Provided seal password is not valid!")
+		return nil
+	}
+
+	vault.SetSealPassword(sealPassword, false)
+	err = Input("User token*", &userToken, true)
+	if userToken == "" {
+		Error("User token is mandatory")
+		return nil
+	}
+	err = db.InitDB(dbname, db.FILE_DB_CONFIG_SOURCE)
 	if err != nil {
 		Error("Error while connecting to database, detail: %s", err.Error())
 		return err

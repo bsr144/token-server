@@ -2,7 +2,7 @@ package constant
 
 const (
 	TOKEN_APP_NAME    string = "Tokenization App"
-	TOKEN_APP_VERSION string = "v1.0.8.4"
+	TOKEN_APP_VERSION string = "v1.0.8.5"
 
 	ROOT_ENDPOINT   string = "/"
 	STATUS_ENDPOINT string = "/status"

@@ -1,5 +1,5 @@
-code.asaba.co.id/finpoint/lib v0.0.0-20220802111354-a6fb5ca2892a h1:/0X7oowCNMDDC8afJC+qzXEq7M9kshrYixqrgQqq6Sc=
-code.asaba.co.id/finpoint/lib v0.0.0-20220802111354-a6fb5ca2892a/go.mod h1:ZgEFyadg84I8rNc7cHHEgGYIBgbWSWsgPS2U7AzI4Ek=
+code.asaba.co.id/finpoint/lib v0.0.0-20220809101943-cb781efcb2bc h1:RkBywKuvDEE5aRnGAX9ZNQW43D1+c5kzsA9nDqycBhY=
+code.asaba.co.id/finpoint/lib v0.0.0-20220809101943-cb781efcb2bc/go.mod h1:77lEOMJsK4V90znV/zcFz1k5iMUD/U1KPtPVPs1gqhg=
 github.com/BurntSushi/toml v0.3.1 h1:WXkYYl6Yr3qBf1K79EBnL4mak0OimBfB0XUf9Vl28OQ=
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/Masterminds/semver/v3 v3.1.1 h1:hLg3sBzpNErnxhQtUy/mmLR2I9foDujNK030IGemrRc=
@@ -36,6 +36,8 @@ github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f h1:lO4WD4F/r
 github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f/go.mod h1:cuUVRXasLTGF7a8hSLbxyZXjz+1KgoB3wDUb6vlszIc=
 github.com/fatih/color v1.13.0 h1:8LOYc1KYPPmyKMuN8QV2DNRWNbLo6LZ0iLs8+mlH53w=
 github.com/fatih/color v1.13.0/go.mod h1:kLAiJbzzSOZDVNGyDpeOxJ47H46qBXwg5ILebYFFOfk=
+github.com/fatih/structs v1.1.0 h1:Q7juDM0QtcnhCpeyLGQKyg4TOIghuNXrkL32pHAUMxo=
+github.com/fatih/structs v1.1.0/go.mod h1:9NiDSp5zOcgEDl+j00MP/WkGVPOlPRLejGD8Ga6PJ7M=
 github.com/fsnotify/fsnotify v1.4.7/go.mod h1:jwhsz4b93w/PPRr/qN1Yymfu8t87LnFCMoQvtojpjFo=
 github.com/fsnotify/fsnotify v1.4.9 h1:hsms1Qyu0jgnwNXIxa+/V/PDsU6CfLf6CNO8H7IWoS4=
 github.com/fsnotify/fsnotify v1.4.9/go.mod h1:znqG4EE+3YCdAaPaxE2ZRY/06pZUdp0tY4IgpuI1SZQ=
