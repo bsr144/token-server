@@ -3,6 +3,7 @@ package controller
 import (
 	"crypto/tls"
 	"crypto/x509"
+	"encoding/json"
 	"io/ioutil"
 	"net/http"
 	"time"
@@ -226,7 +227,7 @@ func (m *MainContoller) UnsealTokenService(c echo.Context) error {
 		status = webutil.GetWebResponse(webutil.SEALED_PASSWORD_IS_EMPTY)
 	} else {
 		sealPassword := u.UnsealKey
-		if !vault.IsSealPasswordValid(sealPassword) {
+		if !vault.IsSealPasswordValid(sealPassword, false) {
 			status = webutil.GetWebResponse(webutil.SEALED_PASSWORD_IS_NOT_VALID)
 		} else {
 			vault.SetSealPassword(sealPassword, false)
@@ -307,7 +308,8 @@ func (m *MainContoller) QueryCardToken(c echo.Context) error {
 
 	ctr := tokenModel.CardTokenResponse{}
 	c.Bind(&ctr)
-	Debug("Getting input for query: %v", ctr)
+	bytes, _ := json.Marshal(ctr)
+	Debug("Getting input for query: %v", string(bytes))
 
 	oriContextCode := ctr.ContextCode
 	if ctr.ContextCode == "" {

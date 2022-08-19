@@ -7,6 +7,8 @@ import (
 
 	"code.asaba.co.id/finpoint/lib/args"
 	"code.asaba.co.id/finpoint/lib/rest"
+	secureclient "code.asaba.co.id/finpoint/lib/secure/client"
+	"code.asaba.co.id/finpoint/lib/vault"
 	"code.asaba.co.id/mc/token/constant"
 	"code.asaba.co.id/mc/token/model"
 	webmodel "code.asaba.co.id/mc/token/model/web"
@@ -182,6 +184,25 @@ func (t *TokenClient) SetVaultToken(userToken string, adminToken string) error {
 	}
 
 	return err
+
+}
+
+func SetVaultTokenFromSecureService() {
+	def.SetVaultTokenFromSecureService()
+}
+
+func (t *TokenClient) SetVaultTokenFromSecureService() {
+	sc := secureclient.NewSecureClient()
+	sealPassword := sc.GetSealKey()
+	if sealPassword == "" {
+		Info("Cannot get default seal key from secure service")
+	} else {
+		if vault.IsSealPasswordValid(sealPassword, true) {
+			vault.SetSealPassword(sealPassword, false)
+		} else {
+			Info("Seal password provided by secure service is not valid")
+		}
+	}
 
 }
 
