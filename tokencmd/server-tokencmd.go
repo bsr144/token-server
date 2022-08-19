@@ -7,6 +7,7 @@ import (
 	"code.asaba.co.id/finpoint/lib/config"
 	"code.asaba.co.id/mc/token/constant"
 	"code.asaba.co.id/mc/token/controller"
+	"code.asaba.co.id/mc/token/tokencl"
 	"code.asaba.co.id/mc/token/tokenconfig"
 )
 
@@ -29,6 +30,8 @@ func RunServerCommand() error {
 	Info("Tokenization App Service %s", constant.TOKEN_APP_VERSION)
 	files := config.GetConfigFiles()
 	Debug("Token Service is configured using config file in directory: %s %v \n", configDirLocation, files)
+
+	tokencl.SetVaultTokenFromSecureService()
 
 	// Info("############## getting vault-address: %s", config.GetConfigValue("vault-address"))
 	mc := controller.NewMainController()

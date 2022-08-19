@@ -33,7 +33,7 @@ func RunDBConfigCommand() error {
 	sealPassword, userToken := "", ""
 
 	err = Input("Seal password*", &sealPassword, true)
-	if !vault.IsSealPasswordValid(sealPassword) {
+	if !vault.IsSealPasswordValid(sealPassword, true) {
 		Error("Provided seal password is not valid!")
 		return nil
 	}
