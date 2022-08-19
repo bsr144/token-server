@@ -1,6 +1,15 @@
-package constant
+package tokenconstant
+
+import (
+	"code.asaba.co.id/finpoint/lib/rest"
+)
 
 const (
+	DB_CONNECTION_IS_NOT_VALID rest.RestStatusErrorCode = "TOK-00040"
+	DUPLICATE_CARD_INFO        rest.RestStatusErrorCode = "TOK-00050"
+	TOKEN_NOT_FOUND_ERROR      rest.RestStatusErrorCode = "TOK-00052"
+	TOKEN_CREATION_ERROR       rest.RestStatusErrorCode = "TOK-00054"
+
 	TOKEN_APP_NAME    string = "Tokenization App"
 	TOKEN_APP_VERSION string = "v1.0.8.6"
 
@@ -17,3 +26,9 @@ const (
 
 	ENCRYPT_CONFIG_ENDPOINT string = "/config/encrypt"
 )
+
+func init() {
+	rest.RegisterRestResponse(DUPLICATE_CARD_INFO, "The card information is already registered.")
+	rest.RegisterRestResponse(TOKEN_NOT_FOUND_ERROR, "Token not found")
+	rest.RegisterRestResponse(TOKEN_CREATION_ERROR, "Cannot create token")
+}
