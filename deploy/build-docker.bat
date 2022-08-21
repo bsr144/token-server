@@ -1,5 +1,5 @@
-@echo off
-for /f %%A in ('token version --number-only=true') do set VERSION=%%A
+@echo on
+for /f %%A in ('token version --release-only=true') do set VERSION=%%A
 
 docker stop token-server
 docker rm token-server:latest

@@ -15,10 +15,6 @@ type TokenDB struct {
 	lastError error
 }
 
-const (
-	TOKEN_DB_NAME string = "token-db-name"
-)
-
 var (
 	def *TokenDB
 )

@@ -1,11 +1,12 @@
-go build
+call b.bat
 
 docker stop token-compile
 docker rm token-compile
 docker rmi tokencmp
 
-docker build -t tokencmp -f compile.dockerfile .
-docker run -d --name token-compile tokencmp
+docker build --build-arg VERSION=%VERSION% --build-arg HASH=%HASH% --build-arg BUILD=%BUILD% -t tokencmp -f compile.dockerfile .
+docker run -e VERSION -e HASH -e BUILD -d --name token-compile tokencmp
+
 docker cp token-compile:/token/token ./deploy/bin
 docker stop token-compile
 docker rm token-compile
@@ -16,5 +17,5 @@ copy .\config\* .\deploy\config
 copy .\config\client\* .\deploy\config\client
 copy .\config\server\* .\deploy\config\server
 
-copy-cert.bat
+call copy-cert.bat
 

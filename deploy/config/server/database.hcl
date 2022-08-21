@@ -1,5 +1,5 @@
 token-db-name      = "mctokendb"
-mctokendb-host     = "172.16.15.73"
+mctokendb-host     = "localhost"
 mctokendb-dbname   = "mctokendb"
 mctokendb-port     = "5432"
 mctokendb-user     = "mctoken"

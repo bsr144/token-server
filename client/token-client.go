@@ -3,6 +3,7 @@ package tokenclient
 import (
 	. "code.asaba.co.id/finpoint/lib/builtin"
 	restclient "code.asaba.co.id/finpoint/lib/rest/client"
+	"code.asaba.co.id/finpoint/lib/version"
 
 	"code.asaba.co.id/finpoint/lib/rest"
 	tokenconstant "code.asaba.co.id/mc/token/constant"
@@ -11,6 +12,7 @@ import (
 )
 
 func init() {
+	version.SetAppCodeAndDesc("token", "Token Service")
 	def = restclient.NewRestClient()
 }
 
