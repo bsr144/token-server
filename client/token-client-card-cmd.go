@@ -1,11 +1,10 @@
-package tokenserver
+package tokenclient
 
 import (
 	. "code.asaba.co.id/finpoint/lib/builtin"
+	restmodel "code.asaba.co.id/finpoint/lib/rest/model"
 
 	"code.asaba.co.id/finpoint/lib/args"
-	tokenclient "code.asaba.co.id/mc/token/client"
-	webmodel "code.asaba.co.id/mc/token/model/web"
 )
 
 var (
@@ -14,27 +13,27 @@ var (
 	tokenGettCommand   *args.CmdLine
 )
 
-func (ts *TokenServer) RegisterCardSubCommand() {
+func (rc *TokenClient) RegisterCardSubCommand() {
 	tokenCreateCommand = args.NewCmdLine("create", "Create a card token info")
-	tokenCreateCommand.RunCommand = ts.RunCreateTokenCommand
+	tokenCreateCommand.RunCommand = rc.RunCreateTokenCommand
 
 	tokenGetCommand = args.NewCmdLine("get", "Get a tokenized card info")
-	tokenGetCommand.RunCommand = ts.RunGetTokenCommand
+	tokenGetCommand.RunCommand = rc.RunGetTokenCommand
 
 	tokenGettCommand = args.NewCmdLine("delete", "Delete a tokenized card info")
-	tokenGettCommand.RunCommand = ts.RunDeleteTokenCommand
+	tokenGettCommand.RunCommand = rc.RunDeleteTokenCommand
 
 }
 
-func (ts *TokenServer) RunCreateTokenCommand() error {
+func (tc *TokenClient) RunCreateTokenCommand() error {
 	var err error
 	partyCode, contextCode, cardURI := "", "", ""
 	err = Input("party code", &partyCode, false)
 	err = Input("context code (can be null)", &contextCode, false)
 	err = Input("card URI", &cardURI, false)
 
-	var resp webmodel.WebResponse
-	err, resp = tokenclient.CreateCardToken(partyCode, contextCode, cardURI, "client")
+	var resp restmodel.RestResponse
+	err, resp = tc.CreateCardToken(partyCode, contextCode, cardURI, "client")
 
 	if resp.Data != nil {
 		card := resp.Data.(map[string]interface{})
@@ -44,15 +43,15 @@ func (ts *TokenServer) RunCreateTokenCommand() error {
 	return err
 }
 
-func (ts *TokenServer) RunGetTokenCommand() error {
+func (tc *TokenClient) RunGetTokenCommand() error {
 	var err error
 	partyCode, contextCode, cardToken := "", "", ""
 	err = Input("party code", &partyCode, false)
 	err = Input("context code (can be null)", &contextCode, false)
 	err = Input("card token", &cardToken, false)
 
-	var resp webmodel.WebResponse
-	err, resp = tokenclient.QueryCardToken(partyCode, contextCode, cardToken, "client")
+	var resp restmodel.RestResponse
+	err, resp = tc.QueryCardToken(partyCode, contextCode, cardToken, "client")
 
 	if resp.Data != nil {
 		card := resp.Data.(map[string]interface{})
@@ -62,15 +61,15 @@ func (ts *TokenServer) RunGetTokenCommand() error {
 	return err
 }
 
-func (ts *TokenServer) RunDeleteTokenCommand() error {
+func (tc *TokenClient) RunDeleteTokenCommand() error {
 	var err error
 	partyCode, contextCode, cardToken := "", "", ""
 	err = Input("party code", &partyCode, false)
 	err = Input("context code (can be null)", &contextCode, false)
 	err = Input("card token", &cardToken, false)
 
-	var resp webmodel.WebResponse
-	err, resp = tokenclient.DeleteCardToken(partyCode, contextCode, cardToken, "client")
+	var resp restmodel.RestResponse
+	err, resp = tc.DeleteCardToken(partyCode, contextCode, cardToken, "client")
 
 	if resp.Data != nil {
 		card := resp.Data.(map[string]interface{})

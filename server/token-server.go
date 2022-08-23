@@ -37,7 +37,6 @@ func NewTokenServer() *TokenServer {
 	rs = restserver.NewRestServer(version.AppCode, version.AppDesc)
 	ts := TokenServer{rs: rs, tdb: tokendb.NewTokenDB()}
 	ts.RegisterHandler()
-	ts.RegisterCardSubCommand()
 	return &ts
 }
 

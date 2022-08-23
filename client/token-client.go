@@ -3,47 +3,47 @@ package tokenclient
 import (
 	. "code.asaba.co.id/finpoint/lib/builtin"
 	restclient "code.asaba.co.id/finpoint/lib/rest/client"
-	"code.asaba.co.id/finpoint/lib/version"
+	restmodel "code.asaba.co.id/finpoint/lib/rest/model"
 
-	"code.asaba.co.id/finpoint/lib/rest"
-	tokenconstant "code.asaba.co.id/mc/token/constant"
 	"code.asaba.co.id/mc/token/model"
-	webmodel "code.asaba.co.id/mc/token/model/web"
 )
 
+type TokenClient struct {
+	rc *restclient.RestClient
+}
+
+func NewTokenClient() *TokenClient {
+	rc := restclient.NewRestClient()
+	tc := TokenClient{rc: rc}
+	tc.RegisterCardSubCommand()
+	return &tc
+}
+
 func init() {
-	version.SetAppCodeAndDesc("token", "Token Service")
-	def = restclient.NewRestClient()
+	Init()
+}
+
+func Init() {
+	def = NewTokenClient()
 }
 
 var (
-	def *restclient.RestClient
-
-	CREATE_TOKEN_ENDPOINT rest.RestURL = rest.RestURL{
-		Endpoint: tokenconstant.CREATE_TOKEN_ENDPOINT,
-		Method:   rest.PostRequestMethod,
-	}
-
-	GET_TOKEN_ENDPOINT rest.RestURL = rest.RestURL{
-		Endpoint: tokenconstant.GET_TOKEN_ENDPOINT,
-		Method:   rest.PostRequestMethod,
-	}
-
-	DEL_TOKEN_ENDPOINT rest.RestURL = rest.RestURL{
-		Endpoint: tokenconstant.DEL_TOKEN_ENDPOINT,
-		Method:   rest.PostRequestMethod,
-	}
+	def *TokenClient
 )
 
-func CreateCardToken(partyCode string, contextCode string, cardURI string, userID string) (error, webmodel.WebResponse) {
+func CreateCardToken(partyCode string, contextCode string, cardURI string, userID string) (error, restmodel.RestResponse) {
+	return def.CreateCardToken(partyCode, contextCode, cardURI, userID)
+}
+
+func (tc *TokenClient) CreateCardToken(partyCode string, contextCode string, cardURI string, userID string) (error, restmodel.RestResponse) {
 	var err error
 	body := model.CardTokenRequest{}
 	body.PartyCode = partyCode
 	body.ContextCode = contextCode
 	body.CardURI = cardURI
 	body.UserID = userID
-	resp := webmodel.WebResponse{}
-	err = def.GetHttpRestClient().Request(CREATE_TOKEN_ENDPOINT, nil, body, &resp)
+	resp := restmodel.RestResponse{}
+	err = def.rc.GetHttpRestClient().Request(CREATE_TOKEN_ENDPOINT_RU, nil, body, &resp)
 
 	if !IsError(err) {
 		Info("- %s", resp.StatusDesc)
@@ -53,15 +53,19 @@ func CreateCardToken(partyCode string, contextCode string, cardURI string, userI
 
 }
 
-func QueryCardToken(partyCode string, contextCode string, CardToken string, UserID string) (error, webmodel.WebResponse) {
+func QueryCardToken(partyCode string, contextCode string, cardURI string, userID string) (error, restmodel.RestResponse) {
+	return def.QueryCardToken(partyCode, contextCode, cardURI, userID)
+}
+
+func (tc *TokenClient) QueryCardToken(partyCode string, contextCode string, CardToken string, UserID string) (error, restmodel.RestResponse) {
 	var err error
 	body := model.CardTokenResponse{}
 	body.PartyCode = partyCode
 	body.ContextCode = contextCode
 	body.CardToken = CardToken
 	body.UserID = UserID
-	resp := webmodel.WebResponse{}
-	err = def.GetHttpRestClient().Request(GET_TOKEN_ENDPOINT, nil, body, &resp)
+	resp := restmodel.RestResponse{}
+	err = def.rc.GetHttpRestClient().Request(GET_TOKEN_ENDPOINT_RU, nil, body, &resp)
 
 	if !IsError(err) {
 		Info("- %s", resp.StatusDesc)
@@ -71,15 +75,19 @@ func QueryCardToken(partyCode string, contextCode string, CardToken string, User
 
 }
 
-func DeleteCardToken(partyCode string, contextCode string, CardToken string, UserID string) (error, webmodel.WebResponse) {
+func DeleteCardToken(partyCode string, contextCode string, cardURI string, userID string) (error, restmodel.RestResponse) {
+	return def.DeleteCardToken(partyCode, contextCode, cardURI, userID)
+}
+
+func (tc *TokenClient) DeleteCardToken(partyCode string, contextCode string, CardToken string, UserID string) (error, restmodel.RestResponse) {
 	var err error
 	body := model.CardTokenResponse{}
 	body.PartyCode = partyCode
 	body.ContextCode = contextCode
 	body.CardToken = CardToken
 	body.UserID = UserID
-	resp := webmodel.WebResponse{}
-	err = def.GetHttpRestClient().Request(DEL_TOKEN_ENDPOINT, nil, body, &resp)
+	resp := restmodel.RestResponse{}
+	err = tc.rc.GetHttpRestClient().Request(DEL_TOKEN_ENDPOINT_RU, nil, body, &resp)
 
 	if !IsError(err) {
 		Info("- %s", resp.StatusDesc)
