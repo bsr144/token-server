@@ -1,11 +1,14 @@
 package main
 
 import (
-	"code.asaba.co.id/finpoint/lib/version"
+	"code.asaba.co.id/finpoint/lib/app"
 	tokencmd "code.asaba.co.id/mc/token/cmd"
 )
 
+func init() {
+	app.SetCodeAndDesc("token", "Token Service")
+}
+
 func main() {
-	version.SetAppCodeAndDesc("token", "Token Service")
 	tokencmd.Run()
 }

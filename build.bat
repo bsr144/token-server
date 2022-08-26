@@ -13,5 +13,5 @@ for /f %%A in ('token version -hash-only=true') do set HASH=%%A
 for /f %%A in ('token version -build-only=true') do set BUILD=%%A
 
 echo Building Version: %VERSION% b%BUILD%(%HASH%)
-go build -ldflags="-X 'code.asaba.co.id/finpoint/lib/version.Release=%VERSION%' -X 'code.asaba.co.id/finpoint/lib/version.Hash=%HASH%' -X 'code.asaba.co.id/finpoint/lib/version.Build=%BUILD%'" token.go
+go build -ldflags="-X 'code.asaba.co.id/finpoint/lib/app.Release=%VERSION%' -X 'code.asaba.co.id/finpoint/lib/app.Hash=%HASH%' -X 'code.asaba.co.id/finpoint/lib/app.Build=%BUILD%'" token.go
 echo Build finished.

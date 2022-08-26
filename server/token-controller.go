@@ -7,8 +7,8 @@ import (
 
 	. "code.asaba.co.id/finpoint/lib/builtin"
 	restmodel "code.asaba.co.id/finpoint/lib/rest/model"
-	"code.asaba.co.id/finpoint/lib/version"
 
+	"code.asaba.co.id/finpoint/lib/app"
 	"code.asaba.co.id/finpoint/lib/common"
 	"code.asaba.co.id/finpoint/lib/crypto"
 	"code.asaba.co.id/finpoint/lib/rest"
@@ -32,7 +32,7 @@ func init() {
 }
 
 func (ts *TokenServer) Main(c echo.Context) error {
-	return c.String(http.StatusOK, version.AppDesc+" is running")
+	return c.String(http.StatusOK, app.AppDesc+" is running")
 }
 
 func (ts *TokenServer) CreateCardToken(c echo.Context) error {
@@ -52,7 +52,7 @@ func (ts *TokenServer) CreateCardToken(c echo.Context) error {
 		CardTokenValidationCode: ctvc,
 	}
 
-	result := ts.db.Select("card_token_code").Take(&ct)
+	result := ts.rs.DB.Select("card_token_code").Take(&ct)
 	if result.RowsAffected > 0 {
 		status = rest.GetRestResponse(rest.RestStatusErrorCode(tokenconstant.DUPLICATE_CARD_INFO))
 	} else {
@@ -60,7 +60,7 @@ func (ts *TokenServer) CreateCardToken(c echo.Context) error {
 		ct.CardTokenCode = uuid[0:4] + "-" + uuid[4:8] + "-" + uuid[8:12] + "-" + uuid[12:16]
 		ct.CardTokenValue = vault.EncryptString(CARD_TRANSIT_ENDPOINT, ctr.CardURI).Data.Ciphertext
 		ct.CreatedBy = ctr.UserID
-		result := ts.db.Create(&ct)
+		result := ts.rs.DB.Create(&ct)
 		if result.RowsAffected > 0 {
 			status.StatusDesc = "Card token created."
 		} else {
@@ -94,7 +94,7 @@ func (ts *TokenServer) InsertActivitylog(action string, UserID string, param str
 		actStatus = status.StatusDesc
 	}
 	act.Status = actStatus
-	result := ts.db.Create(&act)
+	result := ts.rs.DB.Create(&act)
 	return result.Error
 }
 
@@ -118,7 +118,11 @@ func (ts *TokenServer) QueryCardToken(c echo.Context) error {
 		CardTokenCode: ctr.CardToken,
 	}
 
-	result := ts.db.Select("party_code", "context_code", "card_token_value").
+	if ts.rs.DB == nil {
+		Highlight("The DB Pointer is null")
+	}
+
+	result := ts.rs.DB.Select("party_code", "context_code", "card_token_value").
 		Where("\"card_token\".\"card_token_code\" = ?", ctr.CardToken).Find(&ct)
 
 	if result.RowsAffected > 0 {
@@ -157,7 +161,7 @@ func (ts *TokenServer) DeleteCardToken(c echo.Context) error {
 		CardTokenCode: ctr.CardToken,
 	}
 
-	result := ts.db.Where("\"card_token\".\"card_token_code\" = ?", ctr.CardToken).Find(&ct)
+	result := ts.rs.DB.Where("\"card_token\".\"card_token_code\" = ?", ctr.CardToken).Find(&ct)
 
 	if result.RowsAffected > 0 {
 		hist := tokenModel.CardTokenHist{}
@@ -172,8 +176,8 @@ func (ts *TokenServer) DeleteCardToken(c echo.Context) error {
 		hist.DeletedAt = time.Now()
 		hist.DeletedBy = ctr.UserID
 
-		ts.db.Create(&hist)
-		ts.db.Delete(&ct)
+		ts.rs.DB.Create(&hist)
+		ts.rs.DB.Delete(&ct)
 
 		status.StatusDesc = "Card token is deleted."
 		status.Data = ctr

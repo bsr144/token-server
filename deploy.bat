@@ -1,4 +1,4 @@
-call b.bat
+call build.bat
 
 docker stop token-compile
 docker rm token-compile
