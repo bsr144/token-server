@@ -5,8 +5,8 @@ import (
 
 	"code.asaba.co.id/finpoint/lib/app"
 	"code.asaba.co.id/finpoint/lib/args"
-	tokenconstant "code.asaba.co.id/mc/token/constant"
-	tokendb "code.asaba.co.id/mc/token/db"
+	tokenconstant "code.asaba.co.id/mc/token/v2/constant"
+	tokendb "code.asaba.co.id/mc/token/v2/db"
 )
 
 var (

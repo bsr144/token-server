@@ -6,7 +6,7 @@ import (
 	restmodel "code.asaba.co.id/finpoint/lib/rest/model"
 
 	"code.asaba.co.id/finpoint/lib/app"
-	"code.asaba.co.id/mc/token/model"
+	"code.asaba.co.id/mc/token/v2/model"
 )
 
 type TokenClient struct {

@@ -2,7 +2,7 @@ package tokendb
 
 import (
 	"code.asaba.co.id/finpoint/lib/db"
-	"code.asaba.co.id/mc/token/model"
+	"code.asaba.co.id/mc/token/v2/model"
 	"gorm.io/gorm"
 )
 

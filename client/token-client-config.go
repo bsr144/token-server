@@ -2,7 +2,7 @@ package tokenclient
 
 import (
 	"code.asaba.co.id/finpoint/lib/rest"
-	tokenconstant "code.asaba.co.id/mc/token/constant"
+	tokenconstant "code.asaba.co.id/mc/token/v2/constant"
 )
 
 var (

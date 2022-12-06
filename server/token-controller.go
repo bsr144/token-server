@@ -13,8 +13,8 @@ import (
 	"code.asaba.co.id/finpoint/lib/crypto"
 	"code.asaba.co.id/finpoint/lib/rest"
 	"code.asaba.co.id/finpoint/lib/vault"
-	tokenconstant "code.asaba.co.id/mc/token/constant"
-	tokenModel "code.asaba.co.id/mc/token/model"
+	tokenconstant "code.asaba.co.id/mc/token/v2/constant"
+	tokenModel "code.asaba.co.id/mc/token/v2/model"
 	"github.com/labstack/echo/v4"
 )
 

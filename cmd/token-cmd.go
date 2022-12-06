@@ -5,8 +5,8 @@ import (
 	. "code.asaba.co.id/finpoint/lib/builtin"
 	secureclient "code.asaba.co.id/finpoint/lib/secure/client"
 	"code.asaba.co.id/finpoint/lib/version"
-	tokenclient "code.asaba.co.id/mc/token/client"
-	tokenserver "code.asaba.co.id/mc/token/server"
+	tokenclient "code.asaba.co.id/mc/token/v2/client"
+	tokenserver "code.asaba.co.id/mc/token/v2/server"
 )
 
 func Run() {
