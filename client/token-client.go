@@ -6,6 +6,7 @@ import (
 	restmodel "code.asaba.co.id/finpoint/lib/rest/model"
 
 	"code.asaba.co.id/mc/token/model"
+	"code.asaba.co.id/mc/token/vendor/code.asaba.co.id/finpoint/lib/app"
 )
 
 type TokenClient struct {
@@ -13,7 +14,12 @@ type TokenClient struct {
 }
 
 func NewTokenClient() *TokenClient {
-	rc := restclient.NewRestClient("token", "Token Client", "")
+	var rc *restclient.RestClient
+	if app.AppCode != "token" {
+		rc = restclient.NewRestClient("token", "Token Client", "")
+	} else {
+		rc = restclient.NewRestClient()
+	}
 	tc := TokenClient{rc: rc}
 	tc.RegisterCardSubCommand()
 	return &tc
