@@ -118,10 +118,6 @@ func (ts *TokenServer) QueryCardToken(c echo.Context) error {
 		CardTokenCode: ctr.CardToken,
 	}
 
-	if ts.rs.DB == nil {
-		Highlight("The DB Pointer is null")
-	}
-
 	result := ts.rs.DB.Select("party_code", "context_code", "card_token_value").
 		Where("\"card_token\".\"card_token_code\" = ?", ctr.CardToken).Find(&ct)
 

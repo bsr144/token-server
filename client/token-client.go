@@ -13,7 +13,7 @@ type TokenClient struct {
 }
 
 func NewTokenClient() *TokenClient {
-	rc := restclient.NewRestClient()
+	rc := restclient.NewRestClient("token", "Token Client", "")
 	tc := TokenClient{rc: rc}
 	tc.RegisterCardSubCommand()
 	return &tc
