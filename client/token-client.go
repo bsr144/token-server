@@ -16,6 +16,7 @@ type TokenClient struct {
 func NewTokenClient() *TokenClient {
 	var rc *restclient.RestClient
 	if app.AppCode != "token" {
+		Debug("Set App Code For Token client to 'token'")
 		rc = restclient.NewRestClient("token", "Token Client", "")
 	} else {
 		rc = restclient.NewRestClient()
