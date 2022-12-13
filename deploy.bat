@@ -17,5 +17,5 @@ copy .\config\* .\deploy\config
 copy .\config\client\* .\deploy\config\client
 copy .\config\server\* .\deploy\config\server
 
-call copy-cert.bat
+rem call copy-cert.bat
 
