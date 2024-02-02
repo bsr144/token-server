@@ -5,4 +5,4 @@ go get code.asaba.co.id/finpoint/lib
 
 go mod vendor
 go mod tidy
-go build
+call build.bat

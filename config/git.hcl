@@ -1,2 +1,2 @@
 git-user  = "asaba"
-git-token = "yGx_Rwj876z2es3m_cbq"
+git-token = "glpat-xK7P3KASE6vhZQxXwukR"

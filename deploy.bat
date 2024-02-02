@@ -4,7 +4,7 @@ docker stop token-compile
 docker rm token-compile
 docker rmi tokencmp
 
-docker build --build-arg VERSION=%VERSION% --build-arg HASH=%HASH% --build-arg BUILD=%BUILD% -t tokencmp -f compile.dockerfile .
+docker build --progress plain --build-arg VERSION=%VERSION% --build-arg HASH=%HASH% --build-arg BUILD=%BUILD% -t tokencmp -f compile.dockerfile .
 docker run -e VERSION -e HASH -e BUILD -d --name token-compile tokencmp
 
 docker cp token-compile:/token/token ./deploy/bin

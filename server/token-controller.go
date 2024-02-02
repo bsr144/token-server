@@ -52,7 +52,9 @@ func (ts *TokenServer) CreateCardToken(c echo.Context) error {
 		CardTokenValidationCode: ctvc,
 	}
 
-	result := ts.rs.DB.Select("card_token_code").Take(&ct)
+	isTransactionSuccess := false
+	db := ts.rs.DB.Begin()
+	result := db.Select("card_token_code").Take(&ct)
 	if result.RowsAffected > 0 {
 		status = rest.GetRestResponse(rest.RestStatusErrorCode(tokenconstant.DUPLICATE_CARD_INFO))
 	} else {
@@ -60,8 +62,9 @@ func (ts *TokenServer) CreateCardToken(c echo.Context) error {
 		ct.CardTokenCode = uuid[0:4] + "-" + uuid[4:8] + "-" + uuid[8:12] + "-" + uuid[12:16]
 		ct.CardTokenValue = vault.EncryptString(CARD_TRANSIT_ENDPOINT, ctr.CardURI).Data.Ciphertext
 		ct.CreatedBy = ctr.UserID
-		result := ts.rs.DB.Create(&ct)
+		result := db.Create(&ct)
 		if result.RowsAffected > 0 {
+			isTransactionSuccess = true
 			status.StatusDesc = "Card token created."
 		} else {
 			status = rest.GetRestResponse(rest.RestStatusErrorCode(tokenconstant.TOKEN_CREATION_ERROR))
@@ -75,6 +78,12 @@ func (ts *TokenServer) CreateCardToken(c echo.Context) error {
 			CardToken:   ct.CardTokenCode,
 		}
 		status.Data = resp
+	}
+
+	if isTransactionSuccess {
+		db.Commit()
+	} else {
+		db.Rollback()
 	}
 
 	go ts.InsertActivitylog("create token", ctr.UserID, ct.CardTokenCode, status)
@@ -94,7 +103,13 @@ func (ts *TokenServer) InsertActivitylog(action string, UserID string, param str
 		actStatus = status.StatusDesc
 	}
 	act.Status = actStatus
-	result := ts.rs.DB.Create(&act)
+	db := ts.rs.DB.Begin()
+	result := db.Create(&act)
+	if result.RowsAffected > 0 {
+		db.Commit()
+	} else {
+		db.Rollback()
+	}
 	return result.Error
 }
 
@@ -156,8 +171,10 @@ func (ts *TokenServer) DeleteCardToken(c echo.Context) error {
 		ContextCode:   ect,
 		CardTokenCode: ctr.CardToken,
 	}
+	isTransactionSuccess := false
+	db := ts.rs.DB.Begin()
 
-	result := ts.rs.DB.Where("\"card_token\".\"card_token_code\" = ?", ctr.CardToken).Find(&ct)
+	result := db.Where("\"card_token\".\"card_token_code\" = ?", ctr.CardToken).Find(&ct)
 
 	if result.RowsAffected > 0 {
 		hist := tokenModel.CardTokenHist{}
@@ -172,15 +189,23 @@ func (ts *TokenServer) DeleteCardToken(c echo.Context) error {
 		hist.DeletedAt = time.Now()
 		hist.DeletedBy = ctr.UserID
 
-		ts.rs.DB.Create(&hist)
-		ts.rs.DB.Delete(&ct)
+		db.Create(&hist)
+		db.Delete(&ct)
 
 		status.StatusDesc = "Card token is deleted."
 		status.Data = ctr
+		isTransactionSuccess = true
 
 	} else {
 		status = rest.GetRestResponse(rest.RestStatusErrorCode(tokenconstant.TOKEN_NOT_FOUND_ERROR))
 	}
+
+	if isTransactionSuccess {
+		db.Commit()
+	} else {
+		db.Rollback()
+	}
+
 	go ts.InsertActivitylog("delete token", ctr.UserID, ctr.CardToken, status)
 
 	return c.JSON(http.StatusOK, status)
